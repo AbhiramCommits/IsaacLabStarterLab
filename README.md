@@ -269,9 +269,16 @@ learner-testing/         protocol, cold run, issues, tester table
 
 ## What I learned
 
-- TODO
-- TODO
-- TODO
+- **Passing without physics proves only the logic.** My kinematic track places the cube 100 times out of 100. With real contact
+  and friction in PhysX it is 40 out of 100.
+- **I should prove a task is possible before training on it.** My first PPO run could never grasp, because the gripper's open and
+  close commands were swapped. A short scripted grasp test shows that kind of mistake at once.
+- **A rising reward is not success.** PPO learned to reach, grasp and lift the cube, but after 3.84 million steps it had never
+  placed it in the bin.
+- **Timing is part of the controller.** The same pick that works in lockstep fails over ROS 2, because gains that were stable
+  overshoot once there is real latency.
+- **Rendering changes perception.** Moving from the simple camera to RTX frames raised the mean 3D error from 3.6 mm to 12.1 mm
+  on the same scenes.
 
 ## Docs
 
