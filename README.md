@@ -8,8 +8,9 @@ and completes 40 of 100 seeds on a physical 100-seed sweep. The CPU kinematic
 100% is a logic check, not a physics result (see
 [Validated vs not validated](#validated-vs-not-validated)).
 
-Built and tested on macOS arm64 with CPython 3.11; the test host has no NVIDIA
-GPU and no ROS 2 installation.
+The CPU track is built and tested on macOS arm64 with CPython 3.11, on a Mac
+with no NVIDIA GPU and no ROS 2. The GPU track ran on RTX 4090 and L40S
+machines rented from Runpod.
 
 ## Quickstart
 
@@ -177,8 +178,8 @@ Not validated:
   mechanically solvable.
 - The distributed ROS 2 pick. The transport works, but the controller fails
   `TIMEOUT_HOME` (see above).
-- The GPU image in `docker/Dockerfile.isaac` beyond the pushed
-  `madridista23/isaac-sim-60-root:latest` image used for the runs above.
+- `docker/Dockerfile.isaac` as it is now. An image built from an earlier version
+  of it was used for the runs above.
 
 ## How to run
 

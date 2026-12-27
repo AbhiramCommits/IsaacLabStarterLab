@@ -92,14 +92,14 @@
       "step": "env"
     },
     {
-      "detail": "/Users/abhiramkasireddi/IsaacLabStarterLab/artifacts/scene_seed7.usda",
+      "detail": "artifacts/scene_seed7.usda",
       "hint": "Run: lab-scene --seed 7 --out artifacts/scene_seed7.usda --force",
       "name": "file_scene_seed7.usda",
       "passed": true,
       "step": "ex1"
     },
     {
-      "detail": "/Users/abhiramkasireddi/IsaacLabStarterLab/artifacts/scene_seed7.meta.json",
+      "detail": "artifacts/scene_seed7.meta.json",
       "hint": "Run: lab-scene --seed 7 --out artifacts/scene_seed7.usda --force",
       "name": "file_scene_seed7.meta.json",
       "passed": true,
@@ -319,7 +319,7 @@
   "count": 45,
   "failed": 0,
   "passed": true,
-  "root": "/Users/abhiramkasireddi/IsaacLabStarterLab",
+  "root": ".",
   "schema": "isaac_starter_lab.labcheck.v1",
   "step": "all"
 }

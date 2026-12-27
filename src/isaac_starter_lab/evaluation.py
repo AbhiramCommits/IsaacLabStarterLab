@@ -13,6 +13,7 @@ from PIL import Image
 
 from .config import CameraIntrinsics, SceneConfig
 from .episode import run_episode
+from .paths import shown_path
 from .perception import detect_cubes
 from .ranges import parse_seed_range
 from .render.pinhole import CameraPose
@@ -138,7 +139,7 @@ def evaluate_perception(
     precision = matched_detections / detections_total if detections_total else 0.0
     result = {
         "schema": "isaac_starter_lab.perception_eval.v1",
-        "dataset": str(dataset),
+        "dataset": shown_path(dataset),
         "dataset_hash": manifest.get("dataset_hash"),
         "seeds": manifest.get("count", len(manifest["entries"])),
         "cubes_evaluated": cubes_total,
@@ -162,7 +163,7 @@ def evaluate_perception(
         )[:5],
     }
     if verbose:
-        print(f"perception dataset={dataset} seeds={result['seeds']}")
+        print(f"perception dataset={shown_path(dataset)} seeds={result['seeds']}")
         print(
             f"  pixel error mean={result['pixel_error']['mean']:.3f} px "
             f"p95={result['pixel_error']['p95']:.3f} px"
@@ -255,7 +256,7 @@ def run_eval_command(args: argparse.Namespace) -> int:
             dataset = root / dataset
         result = evaluate_perception(dataset, pixel_threshold=args.pixel_threshold)
         out = _write(args.out, result, root)
-        print(f"  wrote {out}")
+        print(f"  wrote {shown_path(out)}")
         return 0
     if args.command == "episodes":
         seeds = parse_seed_range(args.seeds)
@@ -269,6 +270,6 @@ def run_eval_command(args: argparse.Namespace) -> int:
             episodes_root=episodes_root,
         )
         out = _write(args.out, result, root)
-        print(f"  wrote {out}")
+        print(f"  wrote {shown_path(out)}")
         return 0
     raise ValueError(f"unknown eval command {args.command!r}")

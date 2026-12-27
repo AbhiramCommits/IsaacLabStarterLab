@@ -11,11 +11,11 @@ The repository ships **two runtimes on one contract**:
 | Track | Backend | Bridge | Hardware | Status in this repo |
 | --- | --- | --- | --- | --- |
 | CPU headless | `kinematic` | `localbus` | any laptop / CI | executed and measured |
-| GPU Isaac Sim | `isaac` | `ros2` | NVIDIA RTX + Isaac Sim 4.5 | code path provided, GPU-gated |
+| GPU Isaac Sim | `isaac` | `ros2` | NVIDIA RTX + Isaac Sim 6.0 | executed and measured on Runpod, not in CI |
 
 Every number in the **Expected results** section was measured on the CPU track
-and stored under `results/`. The GPU path has not been executed on the build
-machine; see [`VERIFICATION.md`](VERIFICATION.md).
+and stored under `results/`. The GPU results are separate, under `results/gpu/`;
+see [`VERIFICATION.md`](VERIFICATION.md).
 
 ## What you will build
 
@@ -68,11 +68,11 @@ GPU track requires a Linux NVIDIA host.
 
 | Requirement | Version / value | CPU headless | GPU Isaac Sim | Notes |
 | --- | --- | --- | --- | --- |
-| OS | Ubuntu 22.04 LTS | required | required | 24.04 works; Isaac Sim 4.5 is validated on 22.04 |
+| OS | Ubuntu 22.04 LTS | required | required | 24.04 works |
 | Python | 3.10, 3.11 or 3.12 | required | inside container | `pyproject.toml` rejects 3.13+ |
 | `make` | GNU make | required | inside container | all short commands go through it |
 | Git | any current release | required | required | the repo is a git repository |
-| NVIDIA driver | ≥ 535.129.03 | — | required | Isaac Sim 4.5 requirement |
+| NVIDIA driver | ≥ 580.65.06 | — | required | Isaac Sim 6.0 requirement; my runs used 595.91.07 |
 | CUDA | 12.x runtime bundled with the container | — | required | do not install a separate CUDA toolkit |
 | GPU | NVIDIA RTX class | — | required | 16 GB VRAM recommended for this scene |
 | ROS 2 | Humble (22.04) / Jazzy (24.04) | not required | required only for `LAB_BRIDGE=ros2` | the CPU track uses `localbus` |
@@ -466,13 +466,21 @@ and meet mean ≤ 2.0 px, p95 ≤ 5.0 px, recall ≥ 0.90 and precision ≥ 0.80
 
 ## Exercise 5 — the GPU Isaac Sim track (NVIDIA hardware required)
 
-> **GPU-gated and unexecuted on the build machine.** No number below is a
-> measured GPU result. The CPU track is the tested one.
+I ran this track with Isaac Sim 6.0 on RTX 4090 and L40S machines rented from
+Runpod (driver 595.91.07). CI does not run it. What came out:
 
-Prerequisites: Ubuntu 22.04, NVIDIA driver ≥ 535.129.03, an RTX-class GPU with
+| Run | Result | File |
+| --- | --- | --- |
+| Seed 7, PhysX arm | cube placed in the bin, 272 ticks, 4.533 s | [`seed_7/`](../results/gpu/seed_7) |
+| 100 seeds, PhysX arm | 40 of 100 succeed | [`isaac_sweep.json`](../results/gpu/isaac_sweep.json) |
+| Detector on 200 RTX frames | recall 95.51%, precision 95.21%, mean 3D error 12.073 mm | [`rtx_perception.json`](../results/gpu/rtx_perception.json) |
+| Three nodes over ROS 2 Jazzy | messages flow, but the seed-7 pick fails with `TIMEOUT_HOME` | [`ros2_transport.json`](../results/gpu/ros2_transport.json) |
+| PPO in Isaac Lab 3.0 | learns to reach, grasp and lift; never places the cube | [`isaac_lab_ppo.json`](../results/gpu/isaac_lab_ppo.json) |
+
+Prerequisites: Ubuntu 22.04, NVIDIA driver ≥ 580.65.06, an RTX-class GPU with
 16 GB VRAM recommended, Docker and the NVIDIA Container Toolkit.
 
-Build the GPU image (this pulls `nvcr.io/nvidia/isaac-sim:4.5.0` and is **not**
+Build the GPU image (this pulls `nvcr.io/nvidia/isaac-sim:6.0.0` and is **not**
 built in CI):
 
 ```bash
@@ -497,9 +505,12 @@ Inside the container:
 
 ```bash
 lab-scene --seed 7 --out artifacts/scene_seed7.usda --force
-LAB_BACKEND=isaac LAB_BRIDGE=ros2 lab-episode --seed 7 \
-  --out artifacts/episodes/gpu_seed_7
+LAB_BACKEND=isaac LAB_BRIDGE=localbus lab-episode --seed 7 \
+  --backend isaac --bridge localbus --out artifacts/episodes/gpu_seed_7
 ```
+
+This is the command behind the seed-7 result. Use `localbus`: over ROS 2 the
+same episode times out.
 
 `IsaacSimBackend` lazily imports `isaacsim.SimulationApp`, opens the generated
 `.usda`, wires `isaacsim.sensors.camera` and enables
@@ -516,7 +527,8 @@ For the Isaac Lab task configuration, on a GPU host with Isaac Lab installed:
 
 The task config lives in
 `src/isaac_starter_lab/isaac_lab/pick_place_env_cfg.py`; its dataclass fields and
-validation are tested on CPU, but the environment itself was not launched here.
+validation are tested on CPU. The environment ran for 2,500 PPO iterations on an
+RTX 4090.
 If Isaac Sim is missing you get the `IsaacUnavailableError` listed in
 Troubleshooting, not a traceback from `pxr`.
 
@@ -616,8 +628,8 @@ interpreter that runs the lab.
 
 ```text
 isaac_starter_lab.sim.isaac_backend.IsaacUnavailableError: Isaac Sim is not available on this machine (neither isaacsim.SimulationApp nor omni.isaac.kit is importable).
-Required container: nvcr.io/nvidia/isaac-sim:4.5.0
-Required host: NVIDIA GPU + driver >= 535.129.03 + NVIDIA Container Toolkit.
+Required container: nvcr.io/nvidia/isaac-sim:6.0.0
+Required host: NVIDIA GPU (RTX) + driver >= 580.65.06 + NVIDIA Container Toolkit.
 ```
 
 **Cause:** the GPU path genuinely requires Isaac Sim; this is the import guard

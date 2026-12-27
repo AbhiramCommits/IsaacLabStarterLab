@@ -19,6 +19,7 @@ import numpy as np
 from PIL import Image
 
 from .config import CameraIntrinsics, SceneConfig
+from .paths import shown_path
 from .perception import detect_cubes
 from .render.pinhole import CameraPose, project_point, render_scene
 from .scene.build_scene import sample_cube_layout
@@ -171,7 +172,7 @@ def check_ex1(root: Path) -> list[CheckResult]:
                 "ex1",
                 f"file_{path.name}",
                 path.exists(),
-                str(path) if path.exists() else "missing",
+                str(path.relative_to(root)) if path.exists() else "missing",
                 hint,
             )
         )
@@ -647,7 +648,7 @@ def run_checks(root: str | Path, step: str = "all") -> dict:
     return {
         "schema": "isaac_starter_lab.labcheck.v1",
         "step": step,
-        "root": str(root_path),
+        "root": ".",
         "passed": passed,
         "count": len(checks),
         "failed": sum(1 for check in checks if not check.passed),
@@ -656,7 +657,7 @@ def run_checks(root: str | Path, step: str = "all") -> dict:
 
 
 def _print_report(report: dict) -> None:
-    print(f"labcheck {report['step']} @ {report['root']}")
+    print(f"labcheck {report['step']}")
     print(f"{'STEP':<5} {'STATUS':<7} {'CHECK':<28} DETAIL")
     print("-" * 100)
     for check in report["checks"]:
@@ -680,5 +681,5 @@ def run_check_command(args: argparse.Namespace) -> int:
         out = root / out
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-    print(f"report: {out}")
+    print(f"report: {shown_path(out)}")
     return 0 if report["passed"] else 1

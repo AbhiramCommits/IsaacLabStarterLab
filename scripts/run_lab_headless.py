@@ -144,7 +144,7 @@ def main(argv: list[str] | None = None) -> int:
             report = {
                 "schema": "isaac_starter_lab.labcheck.v1",
                 "step": "reduced",
-                "root": str(Path(".").resolve()),
+                "root": ".",
                 "passed": all(check["passed"] for check in checks),
                 "count": len(checks),
                 "failed": sum(1 for check in checks if not check["passed"]),

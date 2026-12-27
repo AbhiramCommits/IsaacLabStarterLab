@@ -51,8 +51,8 @@ custom root image or a registry to push it to.
 roughly **$1.00** total including disk. Both pods were terminated; `list-pods`
 is empty.
 
-**Isaac Sim 6.0 attempt (the furthest run).** Built and pushed
-`madridista23/isaac-sim-60-root:latest` (`FROM nvcr.io/nvidia/isaac-sim:6.0.0`,
+**Isaac Sim 6.0 attempt (the furthest run).** Built an image
+from `docker/Dockerfile.isaac` (`FROM nvcr.io/nvidia/isaac-sim:6.0.0`,
 `USER root`, openssh-server, rsync). On the same driver 595.91.07, 6.0 starts,
 opens the stage and renders: `APP_OK`, `PXR_OK`, `Camera.get_rgba()` returns
 480x640 RGB.
@@ -95,8 +95,7 @@ $0.89/hr (~$0.40; billing had not posted at teardown). All pods terminated;
   `centre_visible`, occlusion-aware matching); dataset hash `e112f454...`;
   analysis in `results/perception_fp_analysis.json`.
 - Phase 2 prep: `docker/Dockerfile.isaac` no longer replaces Isaac Sim's
-  `pxr`/`numpy`; it was built and pushed as
-  `madridista23/isaac-sim-60-root:latest`. `scripts/setup_isaac_nodocker.sh`
+  `pxr`/`numpy`; the pods ran an image built from it. `scripts/setup_isaac_nodocker.sh`
   adds the no-Docker route and is unrun.
 - GPU attempts: see above. All GPU pods ran Isaac Sim 6.0 on driver 595.91.07.
 - Phase 2: seed-7 PhysX pick succeeds after the fixed jaw + single moving jaw;
@@ -126,7 +125,7 @@ $0.89/hr (~$0.40; billing had not posted at teardown). All pods terminated;
 
 ## To resume
 
-1. Use the committed `madridista23/isaac-sim-60-root:latest` image (Isaac Sim
+1. Build your own image from `docker/Dockerfile.isaac` (Isaac Sim
    6.0 + root + openssh + rsync). It starts on driver 595.91.07.
 2. Phase 4 is implemented and runs; the open work is learning, not plumbing.
    The next changes worth trying are a grasp-first curriculum (close the jaw

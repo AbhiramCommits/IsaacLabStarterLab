@@ -12,6 +12,7 @@ except ImportError:  # pragma: no cover - GPU host before the app starts
     Usd = None
 
 from ..config import CameraIntrinsics, SceneConfig
+from ..paths import shown_path
 from .build_scene import CubePlacement, build_stage, sample_cube_layout
 from .hashing import HASH_ALGORITHM, stage_hash
 
@@ -94,13 +95,13 @@ def run_scene_command(args: argparse.Namespace) -> int:
             intrinsics=intrinsics,
         )
         Image.fromarray(image).save(frame_path)
-        print(f"frame: {frame_path}")
+        print(f"frame: {shown_path(frame_path)}")
 
-    print(f"scene: {out}")
+    print(f"scene: {shown_path(out)}")
     print(f"seed: {args.seed}")
     print(f"hash: {digest}")
     print(f"prims: {prim_count}")
     print(f"cubes: {cfg.n_cubes}")
-    print(f"meta: {meta_path}")
+    print(f"meta: {shown_path(meta_path)}")
     print("status: " + ("reused identical artifact" if reused else "wrote stage"))
     return 0

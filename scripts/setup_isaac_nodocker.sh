@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Install the lab into Isaac Sim's bundled Python without Docker.
 #
-# Run from the repository root inside an Isaac Sim 4.5 container/pod:
+# Run from the repository root inside an Isaac Sim 6.0 container/pod:
 #
 #   bash scripts/setup_isaac_nodocker.sh
 #   LAB_BACKEND=isaac LAB_BRIDGE=localbus lab-episode --seed 7 \
