@@ -1,7 +1,7 @@
 {
   "centre_occluded_cubes": 105,
   "cubes_evaluated": 1000,
-  "dataset": "/Users/abhiramkasireddi/IsaacLabStarterLab/datasets/dr",
+  "dataset": "datasets/dr",
   "dataset_hash": "e112f454d426badab50614ce74e4dcb418ad770417a62d841bf30775f9b9b4dc",
   "detections": 979,
   "elapsed_s": 11.642803624999942,

@@ -20,6 +20,7 @@ from PIL import Image
 from .bridge import make_bridge
 from .config import LAB_SEED, ArmConfig, CameraIntrinsics, SceneConfig
 from .controller import PickPlaceController
+from .paths import shown_path
 from .perception import detect_cubes
 from .sim.factory import make_backend
 from .sim.schema import (
@@ -274,7 +275,7 @@ def run_episode(
         print(f"episode seed={seed} backend={backend} bridge={bridge_name}")
         print(f"  target: {controller.target_color} ({controller.target_cube_name})")
         print(f"  {outcome} in {summary['cycle_time_s']:.3f} s / {summary['ticks']} ticks")
-        print(f"  summary: {out / 'summary.json'}")
+        print(f"  summary: {shown_path(out / 'summary.json')}")
     return summary
 
 

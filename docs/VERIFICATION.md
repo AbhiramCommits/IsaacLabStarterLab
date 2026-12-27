@@ -50,7 +50,7 @@ The GPU track was exercised on Secure and Community RTX 4090 / L40S pods
 | Isaac Lab dataclass config | `src/isaac_starter_lab/isaac_lab/pick_place_env_cfg.py` | CPU-only mirror; validated on CPU, not used by the run |
 | `rclpy` transport | `src/isaac_starter_lab/bridge/ros2_bridge.py` | executed on ROS 2 Jazzy: 60 Hz joint states, 8.2 Hz RGB, recorded bag |
 | ROS 2 ament package | `ros2_ws/src/starter_lab/` | executed: `colcon build` succeeded; controller, bridge and perception nodes ran |
-| GPU image | `docker/Dockerfile.isaac` | built and pushed as `madridista23/isaac-sim-60-root:latest`; starts on this driver |
+| GPU image | `docker/Dockerfile.isaac` | built and used on the pods; starts on this driver |
 
 ### What failed, in order
 
@@ -91,8 +91,8 @@ committed under `results/gpu/seed_7/`; `summary.json` records
 
 The Docker and no-Docker install paths were updated (`docker/Dockerfile.isaac`,
 `scripts/setup_isaac_nodocker.sh`) so they do not replace Isaac Sim's bundled
-`pxr`/`numpy`. The root/SSH 6.0 image that ran is published at
-`madridista23/isaac-sim-60-root:latest`.
+`pxr`/`numpy`. The root/SSH 6.0 image that ran was
+built from `docker/Dockerfile.isaac`.
 
 ## Isaac Lab + PPO evidence
 

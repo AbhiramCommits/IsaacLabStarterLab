@@ -10,7 +10,7 @@ below; the terminal log already contains the on-screen timing and captions.
 
 | Time | Narration | Command | Committed frame |
 | --- | --- | --- | --- |
-| 00:00 | "This is IsaacLabStarterLab. The same learner code runs on a deterministic CPU backend and on Isaac Sim 4.5; only the backend and bridge change." | `python -c "import isaac_starter_lab; ..."` | — |
+| 00:00 | "This is IsaacLabStarterLab. The same learner code runs on a deterministic CPU backend and on Isaac Sim 6.0; only the backend and bridge change." | `python -c "import isaac_starter_lab; ..."` | — |
 | 00:20 | "First, prove the environment: real `pxr`, the pinned wheels, and the CPU backend." | `labcheck env` | — |
 | 00:40 | "The scene builder samples five non-overlapping cubes from seed 7 and hashes the flattened stage. The hash is the contract: same seed, same bytes." | `lab-scene --seed 7 ... --render demo/frames/scene_seed7.png` | `demo/frames/scene_seed7.png` |
 | 01:05 | "Now one episode. Perception projects the cube centroid onto the table, analytic IK drives the arm, and the state machine carries the cube into the bin." | `lab-episode --seed 7 ...` | `demo/frames/episode_seed7_start.png`, `demo/frames/episode_seed7_final.png` |

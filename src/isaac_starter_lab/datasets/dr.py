@@ -24,6 +24,7 @@ import numpy as np
 from PIL import Image
 
 from ..config import CameraIntrinsics, SceneConfig
+from ..paths import shown_path
 from ..ranges import parse_seed_range
 from ..render.pinhole import CameraPose, project_point, render_scene
 from ..scene.build_scene import CubePlacement, sample_cube_layout
@@ -227,7 +228,7 @@ def generate_dataset(
         json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     if verbose:
-        print(f"dataset: {out}")
+        print(f"dataset: {shown_path(out)}")
         print(f"count: {len(entries)}")
         print(f"dataset_hash: {dataset_hash}")
     return manifest
