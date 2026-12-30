@@ -10,7 +10,7 @@
 
 The pinned install failed immediately on Python 3.10, so `make install` never
 reached `labcheck env`. The same lock installed on Python 3.11, which is how the
-bad transitive pin escaped the build machine.
+bad transitive pin went unnoticed on my Mac.
 
 ## Exact message
 

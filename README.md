@@ -141,7 +141,7 @@ cube rises from z=0.775 to z=0.851 with the jaw at 0.052 m.
 
 So PPO learns to reach, grasp and lift the cube, and does not learn to carry it
 to the bin: placing and success stay at zero across 3.84 M environment steps.
-That is the honest boundary of this run.
+The task is only partly learned.
 
 An earlier 1500-iteration run could not grasp at all because the binary
 gripper's open/close joint commands were swapped and the close travel left a

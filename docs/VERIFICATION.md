@@ -18,7 +18,7 @@ described below and its output is committed under `results/`.
 | OpenUSD | `usd-core==25.11` (real `pxr` Python API) |
 
 The CPU headless path is pure Python plus the real `pxr`, NumPy and Pillow
-wheels, and its determinism is tested on this machine. Linux-specific behaviour
+wheels, and its determinism is tested on my Mac. Linux-specific behaviour
 is exercised by the Docker image and by GitHub Actions (`ubuntu-latest`).
 
 ## Executed
