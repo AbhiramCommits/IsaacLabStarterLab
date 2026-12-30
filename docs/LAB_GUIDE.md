@@ -52,7 +52,7 @@ Plan **2.5–3.5 hours** for a first pass (reading, coding Exercise 2, running t
 exercises). The measured compute time is much smaller; most of the time is
 reading and writing the detector/controller.
 
-| Command | Measured on the build machine |
+| Command | Measured on my Mac |
 | --- | --- |
 | `make dr` (200 seeds) | 4.4 s |
 | `lab-eval perception` (200 seeds) | 11.2 s |
@@ -236,8 +236,8 @@ The hash is sha256 over the flattened `.usda` text after stripping comments,
 literals are canonicalised to nine decimal places before hashing: the same seed
 printed translations ending `...935` on macOS and `...94` on Linux, a last-bit
 difference with no physical meaning. Without that normalisation the pin was not
-portable; the Docker cold run found it. The pinned hash is now identical on the
-build machine and inside the `linux/amd64` image (verified with `lab-scene`).
+portable; the Docker cold run found it. The pinned hash is now identical on
+my Mac and inside the `linux/amd64` image (verified with `lab-scene`).
 
 <!-- test:run -->
 ```bash
@@ -394,9 +394,11 @@ Expected: PASS, `success=True state=DONE`, the target cube at
 `summary.json` and PNGs; `tests/test_controller.py` enforces that.
 
 To see the same code on ROS 2, install ROS 2, build `ros2_ws/`, and set
-`LAB_BRIDGE=ros2`; the nodes are thin wrappers around the shared modules. The
-build machine has no ROS 2 installation, so that transport is **not** claimed as
-executed.
+`LAB_BRIDGE=ros2`; the nodes are thin wrappers around the shared modules. My Mac
+has no ROS 2, so I ran them on a Runpod machine with ROS 2 Jazzy and Isaac Sim 6.0.
+Messages flow (joint states at 60 Hz, camera at 8 Hz), but the seed-7 pick fails
+with `TIMEOUT_HOME`: the controller overshoots with the added delay. See
+[`ros2_transport.json`](../results/gpu/ros2_transport.json).
 
 ## Exercise 4 — seeded domain randomisation and evaluation
 
@@ -422,7 +424,7 @@ and labels are gitignored and regenerated from the pinned code and seeds.
 The **dataset hash is a self-consistency hash, not a cross-platform constant**:
 PNG bytes (compressor version) and full-precision label floats (libm) can differ
 between macOS and Linux even when every rendered pixel and every measured metric
-is identical. The value above is from this machine; a Docker run produces a
+is identical. The value above is from my Mac; a Docker run produces a
 different value with the same perception result. `labcheck ex4` recomputes the
 hash from the manifest in **your** environment, so it passes on both. The scene
 hash is the cross-machine pin.
@@ -534,8 +536,8 @@ Troubleshooting, not a traceback from `pxr`.
 
 ## Expected results
 
-Everything below was produced by the commands in this guide on the build
-machine. The GPU track has no expected numbers because it was not executed.
+I produced everything below on my Mac with the commands in this guide. It covers
+the CPU track; the GPU results are in the Exercise 5 table.
 
 | Artifact | Expected | Checked by |
 | --- | --- | --- |

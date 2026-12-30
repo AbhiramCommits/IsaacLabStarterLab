@@ -3,7 +3,7 @@
 A narrated walkthrough of the CPU headless track. Each timestamp maps to a real
 command in `scripts/demo_session.sh` and to a committed frame in `demo/frames/`.
 The recording is `demo/walkthrough.log` (the `script` fallback) because
-`asciinema` is not installed on the build machine.
+`asciinema` is not installed on my Mac.
 
 **Owner note (voiceover):** record one clean audio track reading the narration
 below; the terminal log already contains the on-screen timing and captions.
